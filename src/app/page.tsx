@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import PhoneFrame from "@/components/PhoneFrame";
 import WineCaptureScreen from "@/components/wine/WineCaptureScreen";
 import WineAnalyzingScreen from "@/components/wine/WineAnalyzingScreen";
 import WineResultScreen from "@/components/wine/WineResultScreen";
@@ -25,15 +24,9 @@ export default function WineScanPage() {
 
   return (
     <div className="relative">
-      <p className="fixed top-4 right-4 z-50 text-[13px] bg-white shadow px-3 py-1.5 rounded-full text-[#7b1e3a] font-semibold">
-        와인 스캔
-      </p>
-
-      <PhoneFrame>
-        {step === "capture" && <WineCaptureScreen onCapture={handleCapture} />}
-        {step === "analyzing" && imageUrl && <WineAnalyzingScreen imageUrl={imageUrl} />}
-        {step === "result" && imageUrl && <WineResultScreen imageUrl={imageUrl} onRestart={restart} />}
-      </PhoneFrame>
+      {step === "capture" && <WineCaptureScreen onCapture={handleCapture} />}
+      {step === "analyzing" && imageUrl && <WineAnalyzingScreen imageUrl={imageUrl} />}
+      {step === "result" && imageUrl && <WineResultScreen imageUrl={imageUrl} onRestart={restart} />}
     </div>
   );
 }

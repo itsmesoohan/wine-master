@@ -1,6 +1,5 @@
 "use client";
 
-import StatusBar from "@/components/StatusBar";
 import BalanceBars from "@/components/wine/BalanceBars";
 import { mockWineResult } from "@/components/wine/mockWine";
 
@@ -14,9 +13,7 @@ export default function WineResultScreen({
   const wine = mockWineResult;
 
   return (
-    <div className="flex flex-col h-full bg-white">
-      <StatusBar />
-
+    <div className="flex flex-col h-dvh bg-white">
       <div className="flex-1 overflow-y-auto no-scrollbar">
         <div className="relative h-[220px]">
           <img src={imageUrl} alt={wine.name} className="w-full h-full object-cover" />
