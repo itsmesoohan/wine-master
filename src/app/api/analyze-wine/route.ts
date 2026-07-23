@@ -84,7 +84,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const response = await client.messages.create({
-      model: "claude-opus-4-8",
+      model: "claude-sonnet-5",
       max_tokens: 2048,
       tools: [wineAnalysisTool],
       tool_choice: { type: "tool", name: "return_wine_analysis" },
