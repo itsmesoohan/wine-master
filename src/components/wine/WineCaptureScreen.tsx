@@ -4,15 +4,17 @@ import { useRef } from "react";
 
 export default function WineCaptureScreen({
   onCapture,
+  error,
 }: {
-  onCapture: (imageUrl: string) => void;
+  onCapture: (file: File) => void;
+  error?: string | null;
 }) {
   const cameraInputRef = useRef<HTMLInputElement>(null);
   const galleryInputRef = useRef<HTMLInputElement>(null);
 
   const handleFile = (file: File | undefined) => {
     if (!file) return;
-    onCapture(URL.createObjectURL(file));
+    onCapture(file);
   };
 
   return (
@@ -29,10 +31,16 @@ export default function WineCaptureScreen({
           </div>
         </div>
 
-        <div className="absolute top-5 left-0 right-0 flex justify-center">
-          <span className="bg-black/50 text-white text-[13px] px-4 py-2 rounded-full backdrop-blur">
-            와인 라벨을 촬영해보세요
-          </span>
+        <div className="absolute top-5 left-0 right-0 flex justify-center px-6">
+          {error ? (
+            <span className="bg-red-500/90 text-white text-[13px] px-4 py-2 rounded-full backdrop-blur text-center">
+              {error}
+            </span>
+          ) : (
+            <span className="bg-black/50 text-white text-[13px] px-4 py-2 rounded-full backdrop-blur">
+              와인 라벨을 촬영해보세요
+            </span>
+          )}
         </div>
       </div>
 

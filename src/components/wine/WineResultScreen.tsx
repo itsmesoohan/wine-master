@@ -1,17 +1,17 @@
 "use client";
 
 import BalanceBars from "@/components/wine/BalanceBars";
-import { mockWineResult } from "@/components/wine/mockWine";
+import type { WineResult } from "@/components/wine/mockWine";
 
 export default function WineResultScreen({
   imageUrl,
+  wine,
   onRestart,
 }: {
   imageUrl: string;
+  wine: WineResult;
   onRestart: () => void;
 }) {
-  const wine = mockWineResult;
-
   return (
     <div className="flex flex-col h-dvh bg-white">
       <div className="flex-1 overflow-y-auto no-scrollbar">
