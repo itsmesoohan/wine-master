@@ -3,6 +3,8 @@ import Anthropic from "@anthropic-ai/sdk";
 
 const client = new Anthropic();
 
+export const maxDuration = 60;
+
 const wineAnalysisTool: Anthropic.Tool = {
   name: "return_wine_analysis",
   description: "Return a structured analysis of the wine shown in the label photo.",
@@ -83,12 +85,9 @@ export async function POST(req: NextRequest) {
   try {
     const response = await client.messages.create({
       model: "claude-opus-4-8",
-      max_tokens: 4096,
-      thinking: { type: "adaptive" },
-      tools: [
-        { type: "web_search_20260209", name: "web_search", max_uses: 5 },
-        wineAnalysisTool,
-      ],
+      max_tokens: 2048,
+      tools: [wineAnalysisTool],
+      tool_choice: { type: "tool", name: "return_wine_analysis" },
       messages: [
         {
           role: "user",
@@ -103,7 +102,7 @@ export async function POST(req: NextRequest) {
             },
             {
               type: "text",
-              text: "이 와인 라벨 사진을 분석해줘. 라벨에서 와이너리, 빈티지, 품종을 먼저 읽고, 필요하면 웹 검색으로 정확한 정보(가격대, 평점, 히스토리)를 확인해줘. 분석이 끝나면 반드시 return_wine_analysis 도구를 호출해서 결과를 반환해줘. 라벨이 흐릿하거나 일부만 보여도 최선의 추정으로 채워줘.",
+              text: "이 와인 라벨 사진을 분석해서 return_wine_analysis 도구를 호출해줘. 라벨에서 와이너리, 빈티지, 품종을 읽고 너의 지식을 바탕으로 밸런스·테이스팅 노트·가격대·히스토리·페어링을 채워줘. 라벨이 흐릿하거나 일부만 보여도, 또는 잘 알려지지 않은 와인이어도 최선의 추정으로 반드시 채워서 반환해줘.",
             },
           ],
         },
